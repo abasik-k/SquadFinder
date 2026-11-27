@@ -11,6 +11,8 @@
 .box,.li,.card,.tabs,.lang,.fbb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);font:14px/1.45 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+/* карточка въезжает сбоку (eDeal) — без обрезки телефон на миг «отдаляет» страницу, и fitCard считает не ту высоту */
+#app{overflow-x:clip}
 @keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 #app{max-width:480px;margin:auto;padding:0 14px 130px}
 button,input,textarea{font-family:Manrope,system-ui,sans-serif}
@@ -350,6 +352,11 @@ body.kb .fvw .fvs button:first-child{border-top:1px solid var(--bd)}body.kb .fvw
 /* r15: комментарии из песочницы — значки «+N», визитка по центру, кружки свечения, аккаунт, игры, низ карточки */
 .bdc[hidden]{display:none}.bmore{font:800 12px Manrope,sans-serif;color:var(--tx)}
 .sws button{background-origin:border-box}
+/* зоны нажатия ≥44px: свотчи 34px и ✕ в окнах 36px — невидимым слоем; <small> не мельче 12px */
+.sws button{position:relative}.sws button::before{content:'';position:absolute;inset:-6px;border-radius:50%}
+.shh .cx{position:relative}.shh .cx::before{content:'';position:absolute;inset:-4px}
+small{font-size:max(12px,.84em)}
+.vsafe{position:relative}.vsafe::before{content:'';position:absolute;inset:-3px 0}
 .icg{display:inline-flex;color:var(--g)}
 .btn svg{flex:none}
 .arow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:8px;padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--gl2);color:var(--tx);font:700 14px Manrope,sans-serif;text-align:left;cursor:pointer}
@@ -784,7 +791,8 @@ const MODES={
  faceit:{n:['Faceit — ELO','Faceit — ELO'],num:{ph:'Faceit ELO',max:6000,div:3000}},
  comp:{n:['Звание (Competitive)','Competitive rank'],r:['Silver','Gold Nova','Master Guardian','Legendary Eagle','Supreme','Global Elite']},
  mmr:{n:['MMR','MMR'],num:{ph:'MMR',max:15000,div:9000}},
- rank:{n:['Звание','Rank']}};
+ rank:{n:['Звание','Rank']},
+ none:{n:['Без звания','Unranked']}}; /* «Без звания» — есть в каждой игре, уровень 0 */
 const TIERS=[[30000,'Gold','Золотой'],[25000,'Red','Красный'],[20000,'Pink','Розовый'],[15000,'Purple','Фиолетовый'],[10000,'Blue','Синий'],[5000,'Light Blue','Голубой'],[0,'Grey','Серый']];
 const G={
 'CS2':{modes:['premier','faceit','comp'],roles:[['IGL','Капитан','IGL'],['Entry','Энтри-фраггер','Entry fragger'],['AWPer','Снайпер','AWPer'],['Rifler','Рифлер','Rifler'],['Lurker','Люркер','Lurker'],['Support','Саппорт','Support'],['Anchor','Опорник','Anchor']]},
@@ -796,9 +804,9 @@ const GOALS=[['fun','Для фана','Just for fun','Любой уровень'
 /* раньше были ещё «Турниры» и «Постоянная команда» — теперь это рейтинговая игра */
 const goalOf=g=>GOALS.some(x=>x[0]==g)?g:'ranked';
 
-const ranksOf=(g,m)=>m=='comp'?MODES.comp.r:G[g].r,isNum=m=>!!(m&&MODES[m].num);
+const ranksOf=(g,m)=>m=='none'?[t('Без звания','Unranked')]:m=='comp'?MODES.comp.r:G[g].r,isNum=m=>!!(m&&MODES[m].num);
 const valid=(g)=>{const s=S.p.skill[g];return s&&s.m&&(isNum(s.m)?s.v>0:s.v>=0)};
-const score=(g,s)=>isNum(s.m)?Math.min(s.v/MODES[s.m].num.div,1)*100:s.v/(ranksOf(g,s.m).length-1)*100;
+const score=(g,s)=>s.m=='none'?0:isNum(s.m)?Math.min(s.v/MODES[s.m].num.div,1)*100:s.v/(ranksOf(g,s.m).length-1)*100;
 const fmtN=n=>{try{return new Intl.NumberFormat(S.lang=='ru'?'ru-RU':'en-US').format(n)}catch(e){return String(n)}};
 const lvl=(g,s)=>{if(!s||!s.m)return'—';if(isNum(s.m))return MODES[s.m].num.ph+' '+fmtN(s.v);return ranksOf(g,s.m)[s.v]};
 const tier=v=>{const x=TIERS.find(a=>v>=a[0]);return t(x[2],x[1])};
@@ -893,17 +901,21 @@ function onb(){const p=S.p,s=S.step;let b='';
 /* Блок «уровень»: сначала выбираешь ОДИН способ (для CS2 — Premier / Faceit / звание), и только потом появляется ввод */
 function skillBox(g,full){const d=G[g],s=S.p.skill[g];
  let h=`<div class="box cb2"><div class="cbh">${gI(g,26)}<b>${g}</b></div>`;
- if(d.modes.length>1)h+=`<label class="l" style="margin-top:4px">${t('Чем подтвердишь уровень? Выбери одно','Pick ONE way to show your level')}</label><div class="chips">`+d.modes.map(m=>`<span class="tag pick ${s.m==m?'on':''}" onclick="setM('${g}','${m}')">${t(MODES[m].n[0],MODES[m].n[1])}</span>`).join('')+`</div>`;
- if(s.m){const M=MODES[s.m];
-  if(M.num)h+=`<div class="uin" data-u="${M.num.ph}" style="margin-top:10px"><input type="number" inputmode="numeric" enterkeyhint="next" min="1" max="${M.num.max}" value="${s.v||''}" placeholder="${t('Например','e.g.')} ${Math.round(M.num.div*.4)}" aria-label="${M.num.ph}" oninput="S.p.skill['${g}'].v=Math.min(+this.value||0,${M.num.max});save();chk();${s.m=='premier'?`$('#tr').textContent=this.value>0?tier(+this.value):''`:''}"></div>`+(s.m=='premier'?`<div class="hint">${t('Цвет рейтинга','Rating colour')}: <b id="tr">${s.v>0?tier(s.v):''}</b></div>`:'');
-  else h+=`<div class="chips" style="margin-top:${d.modes.length>1?10:0}px">${ranksOf(g,s.m).map((r,i)=>`<span class="tag pick ${s.v==i?'on':''}" onclick="setV('${g}',${i})">${r}</span>`).join('')}</div>`}
+ const base=d.modes.length==1?d.modes[0]:'',NB=`<span class="tag pick ${s.m=='none'?'on':''}" onclick="setM('${g}','${s.m=='none'?base:'none'}')">${t('Без звания','Unranked')}</span>`;
+ if(!base)h+=`<label class="l" style="margin-top:4px">${t('Чем подтвердишь уровень? Выбери одно','Pick ONE way to show your level')}</label><div class="chips">`+d.modes.concat('none').map(m=>`<span class="tag pick ${s.m==m?'on':''}" onclick="setM('${g}','${m}')">${t(MODES[m].n[0],MODES[m].n[1])}</span>`).join('')+`</div>`;
+ const m=base||(s.m!='none'?s.m:''),cur=s.m==m;
+ if(m){const M=MODES[m];
+  if(M.num)h+=`<div class="uin" data-u="${M.num.ph}" style="margin-top:10px"><input type="number" inputmode="numeric" enterkeyhint="next" min="1" max="${M.num.max}" value="${cur&&s.v||''}" placeholder="${t('Например','e.g.')} ${Math.round(M.num.div*.4)}" aria-label="${M.num.ph}" oninput="numV('${g}','${m}',this,${M.num.max});${m=='premier'?`$('#tr').textContent=this.value>0?tier(+this.value):''`:''}"></div>`+(m=='premier'?`<div class="hint">${t('Цвет рейтинга','Rating colour')}: <b id="tr">${cur&&s.v>0?tier(s.v):''}</b></div>`:'')+(base?`<div class="chips" style="margin-top:10px">${NB}</div>`:'');
+  else h+=`<div class="chips" style="margin-top:${d.modes.length>1?10:0}px">${ranksOf(g,m).map((r,i)=>`<span class="tag pick ${cur&&s.v==i?'on':''}" onclick="setV('${g}',${i},'${m}')">${r}</span>`).join('')}${base?NB:''}</div>`}
  return h+(full?peakRow(g)+hxRow(g):'')+`</div>`}
 const ok=()=>{const p=S.p,s=S.step;return s==1?p.nick.trim().length>1&&p.age>=16&&p.age<=60&&(p.gender=='m'||p.gender=='f'):s==6?GOALS.some(x=>x[0]==p.goal)&&(p.vc===0||p.vc===1)&&(p.mic===0||p.mic===1):s==2?p.games.length>0:s==3?p.games.every(valid):s==4?p.games.every(g=>(p.roles[g]||[]).length>0):true};
 const okAll=()=>{const p=S.p;return p.nick.trim().length>1&&p.age>=16&&p.age<=60&&(p.gender=='m'||p.gender=='f')&&GOALS.some(x=>x[0]==p.goal)&&p.games.length>0&&p.games.every(valid)&&p.games.every(g=>(p.roles[g]||[]).length>0)};
 const chk=()=>{const b=$('#nx');if(b)b.disabled=!ok();if(b&&S.view=='onb'&&S.step==5)b.textContent=detFilled()?t('Далее','Next'):t('Пропустить','Skip');const h=$('#shs');if(h)h.disabled=!okAll()};
 function togG(g){const p=S.p,i=p.games.indexOf(g);if(i>=0){p.games.splice(i,1);delete p.skill[g];delete p.roles[g]}else{p.games.push(g);const m=G[g].modes.length==1?G[g].modes[0]:'';p.skill[g]={m,v:isNum(m)?0:-1};p.roles[g]=[];if(SH.k=='games'&&!SH.fill.includes(g))SH.fill.push(g)}save();R()}
-function setM(g,m){const o={...S.p.skill[g],m,v:isNum(m)?0:-1};delete o.pk;S.p.skill[g]=o;save();R()}
-function setV(g,i){const s=S.p.skill[g];s.v=i;if(s.pk!=null&&+s.pk<=i)delete s.pk;save();R()}
+function setM(g,m){const o={...S.p.skill[g],m,v:m=='none'||isNum(m)?0:-1};delete o.pk;S.p.skill[g]=o;save();R()}
+function setV(g,i,m){const s=S.p.skill[g];if(m&&s.m!=m){s.m=m;delete s.pk}s.v=i;if(s.pk!=null&&+s.pk<=i)delete s.pk;save();R()}
+/* ввод числа (Premier/Faceit/MMR): если было «Без звания» — переключаемся на этот способ без перерисовки, чтобы не терять фокус */
+function numV(g,m,el,max){const s=S.p.skill[g];if(s.m!=m){s.m=m;delete s.pk;el.closest('.box').querySelectorAll('.tag.pick.on').forEach(x=>x.classList.remove('on'))}s.v=Math.min(+el.value||0,max);save();chk()}
 function togR(g,id){const a=S.p.roles[g],i=a.indexOf(id);if(i>=0)a.splice(i,1);else{if(a.length>=2)a.shift();a.push(id)}save();R()}
 function nxt(){if(S.step<6){S.step++;R();scrollTo(0,0)}else{if(dcBad())return toast(t('Ник Discord: только латиница, цифры, точка и _','Discord name: only latin letters, digits, dot and _'));if(S.p.dc)S.p.dc=S.p.dc.replace(/^@/,'');askWrite();const rd=S.redo;S.redo=0;pushProfile(rd).then(()=>{if(rd&&S.view=='feed')go('feed')});toast(t('Анкета опубликована','Profile published'));go('feed')}}
 function photo(inp){const f=inp.files&&inp.files[0];if(!f)return;
@@ -922,8 +934,8 @@ const GICO={'CS2':['#ffb454','<circle cx="12" cy="12" r="5.6"/><path d="M12 2.8v
  'Deadlock':['#36c9d8','<path d="M12 21.2c-3.6 0-6.2-2.6-6.2-6 0-2 .8-3.7 2.1-5 .2 1.3.8 2.2 1.7 2.6C9.5 9.4 10.8 5.9 13.2 2.8c.7 3 2.3 4.8 3.7 6.6 1.2 1.6 1.5 3.3 1.5 5.2 0 3.9-2.7 6.6-6.4 6.6z"/><path d="M12 21.2c-1.4 0-2.4-1-2.4-2.3 0-1.3.9-2.4 2.4-3.9 1.5 1.5 2.4 2.6 2.4 3.9 0 1.3-1 2.3-2.4 2.3z"/>']};
 const gI=(g,z)=>{const d=GICO[g]||['#9b5cff','<circle cx="12" cy="12" r="8"/>'];return `<span class="gi" style="--c:${d[0]};--ca:${d[0]}2e;--cb:${d[0]}73${z?`;--z:${z}px`:''}"><svg viewBox="0 0 24 24">${d[1]}</svg></span>`};
 /* Цвет звания по нормализованному уровню 0–100 (одинаково для всех игр) */
-const rkc=n=>n<18?'#e08a55':n<38?'#3ddc84':n<56?'#4aa8ff':n<72?'#b27bff':n<88?'#ffa63d':'#ff5d73';
-const rk=(g,s)=>{let n=0;try{n=score(g,s)}catch(e){}return `<span class="rk" style="--c:${rkc(n)};--ca:${rkc(n)}33;--cb:${rkc(n)}aa">${esc(lvl(g,s))}</span>`};
+const rkc=(n,s)=>s&&s.m=='none'?'#9aa0a8':n<18?'#e08a55':n<38?'#3ddc84':n<56?'#4aa8ff':n<72?'#b27bff':n<88?'#ffa63d':'#ff5d73';
+const rk=(g,s)=>{let n=0;try{n=score(g,s)}catch(e){}const c=rkc(n,s);return `<span class="rk" style="--c:${c};--ca:${c}33;--cb:${c}aa">${esc(lvl(g,s))}</span>`};
 const GN=(a,c)=>`<svg class="${c}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${a}</svg>`;
 const gnd=g=>g=='f'?GN('<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/>','gf'):GN('<circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/>','gm');
 const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
@@ -1177,12 +1189,14 @@ async function checkMatches(){if(window.__del||!API||!S.p.games.length||S.view==
 function askWrite(){try{if(API&&!S.wa&&tgw&&tgw.requestWriteAccess&&tgw.isVersionAtLeast&&tgw.isVersionAtLeast('6.9')){S.wa=1;save();tgw.requestWriteAccess(()=>{})}}catch(e){}}
 /* Карточка целиком в окне: фото сжимается по высоте, чтобы игры и описание были видны без прокрутки */
 function fitCard(){const c=$('#cd'),ph=c&&c.querySelector('.ph');if(!ph)return;
+ /* шрифты и содержимое карточки догружаются после первого расчёта — пересчитываем при изменении их высоты */
+ if(!c.__ro&&window.ResizeObserver){c.__ro=new ResizeObserver(()=>{cancelAnimationFrame(fitCard.r);fitCard.r=requestAnimationFrame(()=>{if(c.isConnected&&S.view=='feed')fitCard()})});[...c.children].forEach(e=>{if(e!==ph)c.__ro.observe(e)})}
  const two=$('.two'),bh=two?two.offsetHeight:70;
  const room=()=>{ph.style.height='';ph.style.aspectRatio='';const full=ph.offsetHeight,rest=c.offsetHeight-full;
   let top=0,e=c;while(e){top+=e.offsetTop;e=e.offsetParent}return [Math.floor(innerHeight-bh-8-top-rest),full]};
  c.classList.remove('tight');let [h,full]=room();
  if(h<210){c.classList.add('tight');[h,full]=room()} // мало места — шапка ниже, плитки игр меньше
- if(h<full){ph.style.aspectRatio='auto';ph.style.height=Math.max(150,h)+'px'}}
+ if(h<full){ph.style.aspectRatio='auto';ph.style.height=Math.max(120,h)+'px'}}
 addEventListener('resize',()=>{clearTimeout(fitCard.t);fitCard.t=setTimeout(()=>{if(S.view=='feed')fitCard()},120)});
 try{tgw&&tgw.onEvent&&tgw.onEvent('viewportChanged',()=>{if(S.view=='feed')fitCard()})}catch(e){}
 /* Свайпы: жест определяется сам (по горизонтали — свайп, по вертикали — обычная прокрутка), срабатывает и от скорости, а не только от расстояния */
@@ -1290,7 +1304,7 @@ function favPin(inp){if(!document.body.classList.contains('kb'))return;try{const
 function favDel(g,k){const sk=S.p.skill[g],f=favOf(g,sk);f.splice(k,1);sk.fav=f;save();R()}
 /* Пик за всё время (та же шкала, что и уровень, не ниже текущего) и опыт в часах */
 const pkTxt=(g,s)=>{if(!s||!s.m||s.pk==null||s.pk==='')return '';const pk=+s.pk;if(!(pk>s.v))return '';return isNum(s.m)?fmtN(pk):(ranksOf(g,s.m)[pk]||'')};
-function peakRow(g){const s=S.p.skill[g];if(!s||!s.m)return '';const M=MODES[s.m];let h=`<div class="pkr"><label class="l">${t('Лучший рейтинг за всё время','Best rating ever')}</label><div class="hint" style="margin:-2px 0 8px">${M.num?t(`Самый высокий ${M.num.ph}, который у тебя был. Не помнишь — пропусти`,`Your highest ${M.num.ph} ever. Don’t remember — skip it`):t('Самое высокое звание, которое у тебя было. Не помнишь — пропусти','Your highest rank ever. Don’t remember — skip it')}</div>`;
+function peakRow(g){const s=S.p.skill[g];if(!s||!s.m||s.m=='none')return '';const M=MODES[s.m];let h=`<div class="pkr"><label class="l">${t('Лучший рейтинг за всё время','Best rating ever')}</label><div class="hint" style="margin:-2px 0 8px">${M.num?t(`Самый высокий ${M.num.ph}, который у тебя был. Не помнишь — пропусти`,`Your highest ${M.num.ph} ever. Don’t remember — skip it`):t('Самое высокое звание, которое у тебя было. Не помнишь — пропусти','Your highest rank ever. Don’t remember — skip it')}</div>`;
  if(M.num)h+=`<div class="uin" data-u="${M.num.ph}"><input type="number" inputmode="numeric" min="1" max="${M.num.max}" value="${s.pk||''}" placeholder="${t('Например','e.g.')} ${Math.round(M.num.div*.8)}" aria-label="${t('Пик','Peak')} ${M.num.ph}" enterkeyhint="done" oninput="setPk('${g}',this.value,1)"></div>`;
  else{const rs=ranksOf(g,s.m);h+=`<select onchange="setPk('${g}',this.value)"><option value="">${t('Не указан','Not set')}</option>${rs.map((r,i)=>i>s.v||(s.v<0&&i>=0)?`<option value="${i}" ${+s.pk===i&&s.pk!==''&&s.pk!=null?'selected':''}>${r}</option>`:'').join('')}</select>`}
  return h+`</div>`}
@@ -1410,7 +1424,7 @@ async function drawStory(link,v){const W=1080,H=1920,c=document.createElement('c
  const drawPills=(a,X,Y,fs)=>{x.textBaseline='middle';let px=X;for(const [txt,bg,fg,st] of a){x.font=`800 ${fs}px Manrope, sans-serif`;const w=x.measureText(txt).width+fs*1.6,h=fs*2;rrect(x,px,Y-h/2,w,h,h/2);x.fillStyle=bg=='grad'?lg(px,0,px+w,0):bg;x.fill();if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}x.fillStyle=fg;x.fillText(txt,px+fs*.8,Y+1);px+=w+16}};
  const gIcon=(g,X,Y,s)=>{const d=GICO[g];rrect(x,X,Y,s,s,s*.28);x.fillStyle=hexA(d[0],.18);x.fill();x.strokeStyle=hexA(d[0],.7);x.lineWidth=3;x.stroke();x.save();x.translate(X+s*.18,Y+s*.18);x.scale(s*.64/24,s*.64/24);x.strokeStyle=d[0];x.lineWidth=1.9;x.lineCap='round';x.lineJoin='round';x.stroke(svgPath(d[1]));x.restore()};
  const gameRow=(g,X,Y,s,maxW)=>{const sk=p.skill[g]||{};gIcon(g,X,Y,s);x.textBaseline='middle';const tx=X+s+28;x.font=`800 ${s*.42}px Manrope, sans-serif`;x.fillStyle='#fff';x.fillText(g,tx,Y+s*.3);const gw=x.measureText(g).width;
-  let lv='';try{lv=lvl(g,sk).replace(/\s*\([^)]*\)\s*$/,'')}catch(e){}let sc=0;try{sc=score(g,sk)}catch(e){}const rc=rkc(sc);
+  let lv='';try{lv=lvl(g,sk).replace(/\s*\([^)]*\)\s*$/,'')}catch(e){}let sc=0;try{sc=score(g,sk)}catch(e){}const rc=rkc(sc,sk);
   if(lv){const fs=s*.27;x.font=`800 ${fs}px Manrope, sans-serif`;let w=x.measureText(lv).width+fs*2.3;const lx=tx+gw+20,lim=X+maxW-lx;if(w>lim){while(lv.length>3&&x.measureText(lv+'…').width+fs*2.3>lim)lv=lv.slice(0,-1);lv+='…';w=x.measureText(lv).width+fs*2.3}
    const ph=fs*1.75;rrect(x,lx,Y+s*.3-ph/2,w,ph,ph/2);x.fillStyle=hexA(rc,.2);x.fill();x.strokeStyle=rc;x.lineWidth=2.5;x.stroke();x.fillStyle=rc;x.beginPath();x.arc(lx+fs,Y+s*.3,fs*.3,0,7);x.fill();x.fillText(lv,lx+fs*1.7,Y+s*.3+1)}
   x.font=`600 ${s*.3}px Manrope, sans-serif`;x.fillStyle='#b8d6c5';const fv=favOf(g,sk),pkt=pkTxt(g,sk),rs=(p.roles[g]||[]).map(r=>roleShort(g,r)).join(' · '),pt=pkt?'  ▲ '+t('Пик','Peak')+' '+pkt:'',mw=maxW-s-28,fits=z=>x.measureText(z).width<=mw;let ln=rs;for(const c of [...[3,2,1].map(k=>rs+pt+(fv.length?'  ♥ '+fv.slice(0,k).join(', '):'')),rs+pt,...[2,1].map(k=>rs+(fv.length?'  ♥ '+fv.slice(0,k).join(', '):''))])if(fits(c)){ln=c;break}x.fillText(ln,tx,Y+s*.86)};
@@ -1503,7 +1517,7 @@ function avatarBody(p){const pv=tryP(p),b=bnr(pv),T=k=>SH.try&&SH.try.k==k?' try
  <input type="file" accept="image/*" id="fl" onchange="photo(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
  <div class="r2" style="margin-top:0"><label for="fl" class="btn alt" style="cursor:pointer">${p.photo?t('Сменить фото','Change photo'):t('Загрузить фото','Upload photo')}</label>${p.photo?`<button class="btn alt" onclick="S.p.photo='';save();R()">${t('Убрать','Remove')}</button>`:''}</div>
  <label class="l">${t('Свечение вокруг фото','Photo glow')}</label>
- <div class="sws"><button class="x ${b.gl<0?'on':''}" onclick="setBn({gl:-1})">✕</button>${BC.slice(0,8).map((c,i)=>`<button class="${b.gl==i?'on':''}" style="background-image:linear-gradient(135deg,${c[0]},${c[1]})" onclick="setBn({gl:${i}})"></button>`).join('')}</div>
+ <div class="sws"><button class="x ${b.gl<0?'on':''}" aria-label="${t('Без свечения','No glow')}" onclick="setBn({gl:-1})">✕</button>${BC.slice(0,8).map((c,i)=>`<button class="${b.gl==i?'on':''}" aria-label="${t('Свечение','Glow')} ${i+1}" style="background-image:linear-gradient(135deg,${c[0]},${c[1]})" onclick="setBn({gl:${i}})"></button>`).join('')}</div>
  <div class="hint">${t('Светящаяся рамка вокруг твоего фото — в профиле и в ленте','A glowing ring around your photo — in your profile and in the feed')}</div>
  <label class="l">⚡ ${t('Цвет ника','Name colour')}</label>
  <div class="pms">${[['',t('Обычный','Default')],['gold'],['neon'],['rainbow']].map(([n,l])=>{const k=n?'nc_'+n:'',o=!k||own(k);return `<button class="pm ${(b.nc||'')==n?'on':''}${o?'':' lock'}${T(k)}" onclick="${o?`setBn({nc:'${n}'})`:`tryItem('${k}',{nc:'${n}'})`}"><b class="nk ${n?'nc-'+n:''}">${esc(p.nick||'Nick')}</b><small>${!k?t('Бесплатно','Free'):o?t('Куплено','Owned'):'🔒 '+price(k)+' ⚡'}</small></button>`}).join('')}</div>
@@ -1679,7 +1693,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMatch
 /* Автообновление: Telegram держит копию приложения до 10 минут. При запуске сверяем номер версии с version.json
    (без кэша); если вышла новая — перезагружаемся по адресу с ?v=<версия>, и Telegram берёт свежий файл.
    Номер меняет tools/bump_build.py перед выкладкой. */
-var APP_BUILD='20261110002709';
+var APP_BUILD='20261127022830';
 (function(){try{var t0=Date.now();if(!window.fetch||!window.URL)return;
  fetch('version.json?_='+t0,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.b||j.b===APP_BUILD)return;
