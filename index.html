@@ -642,9 +642,10 @@ label.l{font-size:13px;letter-spacing:0;text-transform:none;margin:16px 0 7px}
 .fgn{display:none;position:absolute;right:10px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:1px solid var(--bd);background:var(--gl);color:var(--g);place-items:center;padding:0;z-index:2;cursor:pointer}
 .fgn::before{content:"";position:absolute;inset:-7px}.fgw.ovf:not(.end) .fgn{display:grid}
 /* профиль: строка под ником и «О себе» по объёму текста */
-.pinf{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:6px 0 0;font-size:14px;font-weight:700;color:var(--tx)}.pinf>i{font-style:normal;color:var(--mt)}
-.pmic{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:700 13px Manrope,sans-serif;cursor:pointer;position:relative}
-.pmic::before{content:"";position:absolute;inset:-8px -2px}.pmic svg{color:var(--g)}.pmic.q{border-style:dashed;color:var(--g)}
+.pinf{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:8px 0 0;font-size:14px;color:var(--tx)}.pinf>i{font-style:normal;color:var(--mt)}
+.pin{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--tx);font:700 1em/22px Manrope,sans-serif;white-space:nowrap;position:relative}
+.pin svg{flex:none;width:16px;height:16px;color:var(--g)}button.pin{cursor:pointer}button.pin::before{content:"";position:absolute;inset:-11px -6px}button.pin:active{opacity:.6}
+@media (max-width:350px){.pinf{font-size:13px;column-gap:5px}.pin{gap:4px}}
 .abx2{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:100%;margin:10px 0 2px;padding:9px 13px;border-radius:16px;background:var(--gl);border:1px solid var(--bd);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
 .abx2 small{font-size:12px;font-weight:700;color:var(--mt)}.abx2 span{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.abx2 em{font-style:normal;color:var(--mt)}
 .abx2+.r2.mer,.pinf+.abx2{margin-top:10px}
@@ -654,8 +655,8 @@ label.l{font-size:13px;letter-spacing:0;text-transform:none;margin:16px 0 7px}
 .wtg{gap:5px;flex-wrap:nowrap}.wtg .tag{padding:5px 9px;font-size:12px;white-space:nowrap}
 /* ссылка на канал */
 .chl{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:8px;border:0;background:none;color:var(--g);font:700 13px Manrope,sans-serif;cursor:pointer}
-:root[data-theme=light] .chl,:root[data-theme=light] .pmic.q,:root[data-theme=light] .fgn{color:#7847c5}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .chl,:root:not([data-theme=dark]) .pmic.q,:root:not([data-theme=dark]) .fgn{color:#7847c5}}
+:root[data-theme=light] .chl,:root[data-theme=light] .fgn{color:#7847c5}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .chl,:root:not([data-theme=dark]) .fgn{color:#7847c5}}
 
 /* 09.11: профиль — аватаркой в шапке, 3 вкладки, язык в «Инфо», «О себе» на всю ширину */
 .tabs{grid-template-columns:repeat(3,1fr)}.tabs::before{width:calc((100% - 8px)/3);transition:transform .34s cubic-bezier(.3,1.25,.5,1),opacity .2s}
@@ -677,8 +678,6 @@ label.l{font-size:13px;letter-spacing:0;text-transform:none;margin:16px 0 7px}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]) .abx2 .abp{color:#7f4bd1}}
 
 /* 09.11: значок пола ровно по центру строки; аватарка крупнее + разовая подсказка */
-.pinf>span{display:inline-flex;align-items:center;gap:1px}
-.pinf>span>svg{flex:none}
 .top{position:relative}
 .hav{width:40px;height:40px;border-radius:13px;font-size:17px}
 .hav::after{border-radius:16px}
@@ -745,11 +744,11 @@ html[data-dir=r] #app.in>*:not(.act){animation-name:eR!important}html[data-dir=l
 .flp.ok{color:var(--lm);animation:flpIn .24s var(--ez)}[data-theme=light] .flp.ok{color:#7f4bd1}
 @keyframes flpIn{from{transform:rotateX(80deg)}}.mflp.sm .flp{font-size:14px}
 /* пустая лента: радар ищет тиммейтов (Radar) */
-.rdr{display:block;margin:0 auto;overflow:visible}.rgd{fill:none;stroke:var(--bd);stroke-width:1}
-.rsw{transform-box:view-box;transform-origin:56px 56px;animation:rsw 3.2s linear infinite}@keyframes rsw{to{transform:rotate(360deg)}}
-.rwd{fill:var(--g);opacity:.28}.rct{fill:var(--g)}
-.rbp{fill:var(--g);opacity:0;transform-box:fill-box;transform-origin:center;animation:blip 3.2s ease-out infinite}
-@keyframes blip{0%,100%{opacity:0;transform:scale(.5)}10%{opacity:1;transform:scale(1)}60%{opacity:.15}}
+.rdr{display:block;position:relative;width:128px;height:128px;margin:-16px auto 0}.rdr svg{position:absolute;inset:0;width:100%;height:100%}.rgd{fill:none;stroke:var(--bd);stroke-width:1.2}
+.rsw{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from 0deg,rgba(155,92,255,0) 0deg,rgba(155,92,255,0) 250deg,rgba(155,92,255,.5) 360deg);animation:rsw 3.2s linear infinite;will-change:transform}@keyframes rsw{to{transform:rotate(360deg)}}
+.rsw::after{content:"";position:absolute;left:50%;top:0;width:2px;height:50%;margin-left:-1px;border-radius:2px;background:var(--g)}.rct{fill:var(--g)}
+.rbp{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lm);opacity:0;animation:blip 3.2s ease-out infinite}:root[data-theme=light] .rbp{background:#7f4bd1}@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .rbp{background:#7f4bd1}}
+@keyframes blip{0%{opacity:1;transform:scale(1.35)}12%{opacity:1;transform:none}75%,100%{opacity:0;transform:scale(.7)}}
 /* буст: отрывной билет (Tear Ticket) */
 .tkt{display:flex;align-items:stretch;max-width:300px;margin:0 auto;text-align:left;animation:tkIn .5s var(--ez) backwards}
 @keyframes tkIn{from{opacity:0;transform:translateY(-24px) scale(1.05)}}
@@ -776,6 +775,7 @@ html[data-dir=r] #app.in>*:not(.act){animation-name:eR!important}html[data-dir=l
 /* косметика за ⚡: электро-рамка фото (Electric Border), сетка и голограмма в шапке (Grid Scan, Holo Card) */
 .glx-elec .ph,.sq.glx-elec,.pm i.glx-elec{--glow:#9cc4ff;--glowa:#9cc4ffb3;--glowb:#9cc4ff59}
 .glx-elec .ph::after,.sq.glx-elec::after{content:"";position:absolute;inset:-5px;border:3px solid #e2edff;border-radius:inherit;filter:url(#fel) drop-shadow(0 0 5px #7fb2ff);pointer-events:none}
+.sq.ed.glx-elec .pe{z-index:1;box-shadow:0 0 0 1px var(--bg)}
 .pm i.glx-elec{background:#3a6df0!important;outline:2px solid #d6e6ff;outline-offset:-2px;filter:url(#fel)}
 .fx-grid i{position:absolute;left:-40%;right:-40%;bottom:-4px;height:160%;background-image:linear-gradient(rgba(201,166,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(201,166,255,.5) 1px,transparent 1px);background-size:26px 26px;transform-origin:50% 100%;transform:perspective(140px) rotateX(60deg);animation:gmv 1.1s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
 @keyframes gmv{to{transform:perspective(140px) rotateX(60deg) translateY(26px)}}
@@ -1218,7 +1218,8 @@ function emptyBox(){const st=F.stats;let e='🛰️',h=t('Пока пусто','
  if(!F.err)b+=`<button class="btn alt" style="margin-top:12px" onclick="inviteChoice()">${SV(IUS)} ${t('Пригласить друга','Invite a friend')}</button><button class="chl" onclick="openChannel()">${SV(ITG,15)}${t('Пока ждёшь — загляни в наш канал','While you wait — check our channel')}</button>`;
  return `<div class="box empty">${F.err?`<div style="font-size:44px">${e}</div>`:RADAR()}<h2 style="margin-top:8px">${h}</h2><p class="mt" style="margin-bottom:0">${p}</p>${b}</div>`}
 /* радар вместо значка в пустой ленте: «ищем тиммейтов» */
-function RADAR(){return `<svg class="rdr" viewBox="0 0 112 112" width="112" height="112" aria-hidden="true"><g class="rgd"><circle cx="56" cy="56" r="50"/><circle cx="56" cy="56" r="34"/><circle cx="56" cy="56" r="18"/><path d="M56 6v100M6 56h100"/></g><g class="rsw"><path class="rwd" d="M56 56L23.9 17.7A50 50 0 0 1 56 6z"/></g><circle class="rbp" cx="80" cy="34" r="4"/><circle class="rbp" cx="33" cy="72" r="4" style="animation-delay:1.1s"/><circle class="rbp" cx="70" cy="84" r="4" style="animation-delay:2.2s"/><circle class="rct" cx="56" cy="56" r="3"/></svg>`}
+function RADAR(){const b=[[48,34],[153,31],[235,29]].map(([a,r])=>{const k=a*Math.PI/180;return `<i class="rbp" style="left:${(50+r*Math.sin(k)).toFixed(1)}%;top:${(50-r*Math.cos(k)).toFixed(1)}%;animation-delay:${(3.2*(a/360-1)).toFixed(2)}s"></i>`}).join('');
+ return `<span class="rdr" aria-hidden="true"><svg viewBox="0 0 128 128"><g class="rgd"><circle cx="64" cy="64" r="60"/><circle cx="64" cy="64" r="40"/><circle cx="64" cy="64" r="20"/><path d="M64 4v120M4 64h120"/></g></svg><i class="rsw"></i>${b}<svg viewBox="0 0 128 128"><circle class="rct" cx="64" cy="64" r="3.5"/></svg></span>`}
 /* Жалоба или «просто скрыть»: анкета сразу пропадает из ленты (у обоих), жалоба уходит админам в бот */
 const RPT=[['toxic','Оскорбления, токсичность','Abuse, toxicity'],['photo','Неприличное фото','Inappropriate photo'],['fake','Фейк, чужие данные','Fake, someone else’s data'],['spam','Спам, реклама','Spam, ads'],['other','Другое','Other']];
 function cardMenu(){const m=Q[qi];if(!m)return;const d=document.createElement('div');d.className='mm rpm';let why='';
@@ -1635,7 +1636,7 @@ function profile(){const p=S.p;
  const bd=(M&&M.badges)||[],goal=GOALS.find(x=>x[0]==goalOf(p.goal));
  return `<div class="hero">${bannerHtml(p,1)}${avatar(p,1)}</div>
  <div class="nmr" style="margin:12px 0 0"><h2 class="${bnr(p).nc?'nc-'+bnr(p).nc:''}" style="text-transform:uppercase;min-width:0;overflow-wrap:anywhere">${esc(p.nick)}</h2><button class="pen" onclick="openSheet('about')" aria-label="edit">${PEN}</button></div>
- <div class="pinf"><span>${gnd(p.gender)}${p.age}</span><i aria-hidden="true">·</i>${p.mic===1||p.mic===0?`<button class="pmic" onclick="micSheet()">${SV(p.mic?IMIC:IMICX,15)}${p.mic?t('Микрофон','Mic'):t('Без микрофона','No mic')}</button>`:`<button class="pmic q" onclick="micSheet()">${SV(IMIC,15)}${t('Указать микрофон','Add mic')}</button>`}<i aria-hidden="true">·</i><span>${t(goal[1],goal[2])}</span></div>
+ <div class="pinf"><span class="pin">${gnd(p.gender)}${p.age}</span><i aria-hidden="true">·</i><button class="pin" onclick="micSheet()">${SV(p.mic===0?IMICX:IMIC,16)}${p.mic===1?t('Микрофон','Mic'):p.mic===0?t('Без микрофона','No mic'):t('Указать микрофон','Add mic')}</button><i aria-hidden="true">·</i><span class="pin">${SV(goal[0]=='fun'?IPAD:IPEAK,16)}${t(goal[1],goal[2])}</span></div>
  <button class="abx2${p.about?'':' q'}" onclick="openSheet('about')"><span class="abt"><small>${t('О себе','About')}</small><span>${p.about?esc(p.about):t('Расскажи, когда играешь и как','Tell when and how you play')}</span></span><span class="abp" aria-hidden="true">${p.about?PEN:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}</span></button>
  <div class="r2 mer"><button class="btn alt" onclick="preview()"><span class="icg">👁</span>${t('Как меня видят','How others see me')}</button><button class="btn alt" onclick="storyCard()"><span class="icg">${SV(ISHARE,17)}</span>${t('Поделиться','Share')}</button></div>
  <div class="box" style="padding-top:10px;padding-bottom:6px"><div class="nmr" style="padding-bottom:6px"><b>${t('Игры','Games')}</b><button class="pen" onclick="openSheet('gall')" aria-label="edit games">${PEN}</button></div>${p.games.map(g=>`<button class="gl tap gl2" onclick="openSheet('g:${g}')"><span class="gtop">${gI(g,34)}<span class="gnm"><b>${g}</b><span class="rkc">${rk(g,p.skill[g])}${g=='CS2'?fcChip(myVf()):g=='Dota 2'?dtChip(myVf()):''}</span></span>${SV(ICHEV,18)}</span>${gdl(g,p.skill[g],p.roles[g],p.goal,myVf())}</button>`).join('')}${p.games.length<Object.keys(G).length?`<button class="gadd" onclick="openSheet('games')">+ ${t('Добавить игру','Add a game')}</button>`:''}</div>
@@ -1783,7 +1784,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMatch
 /* Автообновление: Telegram держит копию приложения до 10 минут. При запуске сверяем номер версии с version.json
    (без кэша); если вышла новая — перезагружаемся по адресу с ?v=<версия>, и Telegram берёт свежий файл.
    Номер меняет tools/bump_build.py перед выкладкой. */
-var APP_BUILD='20261129221313';
+var APP_BUILD='20261130125026';
 (function(){try{var t0=Date.now();if(!window.fetch||!window.URL)return;
  fetch('version.json?_='+t0,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.b||j.b===APP_BUILD)return;
