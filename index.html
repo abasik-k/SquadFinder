@@ -32,8 +32,8 @@ h2{font-size:19px;letter-spacing:-.01em;font-weight:600}
 @keyframes in{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .box{background:var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);padding:16px;margin:16px 0}.ic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#9b5cff33,#c9a6ff33);border:1px solid var(--bd);flex:none}
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;font-size:14px;font-weight:700;padding:15px;cursor:pointer}
-.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);animation:sh 3.4s ease-in-out infinite}
-@keyframes sh{60%,100%{transform:translateX(130%)}}.btn.alt svg{color:#ff5d73}.btn:active{transform:scale(.96)}.btn.alt{background:var(--gl2);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}.btn.alt::after{display:none}.btn:disabled{opacity:.4;filter:grayscale(.6);box-shadow:none}.btn:disabled::after{display:none}
+.btn::after{content:'';position:absolute;inset:0}
+.btn.alt svg{color:#ff5d73}.btn:active{transform:scale(.96)}.btn.alt{background:var(--gl2);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}.btn.alt::after{display:none}.btn:disabled{opacity:.4;filter:grayscale(.6);box-shadow:none}.btn:disabled::after{display:none}
 .tag{display:inline-flex;align-items:center;gap:6px;line-height:1.2;border:1px solid var(--bd);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;background:var(--gl);margin:0 5px 5px 0;white-space:nowrap}
 .tag.on{background:var(--lm);color:#10091a;border-color:transparent}
 .tag.pick{cursor:pointer;padding:8px 13px;transition:background-color .2s,background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s,opacity .2s,left .2s}.tag.pick.on{background:linear-gradient(135deg,var(--g),var(--lm));box-shadow:0 4px 16px #9b5cff55}
@@ -128,7 +128,7 @@ table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--bd);padd
 #toast{position:fixed;left:50%;background:var(--hb);backdrop-filter:blur(20px);border:1px solid var(--g);color:var(--tx);padding:12px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:background-color .3s,background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s,opacity .3s,left .3s;z-index:60;width:max-content;max-width:min(440px,calc(100vw - 32px));box-sizing:border-box;text-align:center;font-weight:600;line-height:1.35;text-wrap:balance}#toast.on{opacity:1}
 .hint{font-size:12px;color:var(--mt);margin-top:8px}
 .mm{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(6,7,9,.78);backdrop-filter:blur(12px);animation:fade .3s;padding:20px}@keyframes fade{from{opacity:0}}
-.mmc{background:var(--hb);border:1px solid var(--g);border-radius:28px;padding:28px 24px;text-align:center;max-width:340px;width:100%;box-shadow:0 0 70px #9b5cff55;animation:zoom .5s cubic-bezier(.2,1.4,.4,1)}@keyframes zoom{from{transform:scale(.6);opacity:0}}
+.mmc{background:var(--hb);border:1px solid var(--g);border-radius:28px;padding:28px 24px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:zoom .5s cubic-bezier(.2,1.4,.4,1)}@keyframes zoom{from{transform:scale(.6);opacity:0}}
 .cf{position:fixed;top:-20px;width:9px;height:15px;border-radius:2px;z-index:31;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .top{gap:12px}.logo{flex:none;white-space:nowrap}
 .rt{display:flex;align-items:center;gap:8px;flex:none}
@@ -248,7 +248,7 @@ button.tag,button.bd{color:var(--tx)}
 .pm b{font-size:13px;font-weight:800}.pm b.nk{font:700 15px Unbounded,sans-serif;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 8px;margin:-4px 0}.pm .nc-neon{text-shadow:0 0 8px #9b5cff}
 .pm small{font-size:12px;font-weight:700;color:var(--mt)}
 .tag.pick.lock small{font-size:12px;color:var(--mt);margin-left:2px}
-.bst2.cos .bic{background:linear-gradient(135deg,#b26bff,#ff6bb5);font-size:20px}
+.bst2.cos .bic{font-size:20px}
 .fx-stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff,0 0 12px #c9a6ff;animation:twk ease-in-out infinite}
 @keyframes twk{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
 .fx-storm i{position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(220,235,255,.85),rgba(160,190,255,.35) 40%,transparent 70%);opacity:0;animation:flash 5.5s infinite}
@@ -471,9 +471,9 @@ label.l{font-size:13px;letter-spacing:0;text-transform:none;margin:16px 0 7px}
 .lsn.s0 i{position:relative;animation:none}
 .lsn.s0 i::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 5px #9b5cff1a,0 0 14px #9b5cff;opacity:0;animation:aop 1.8s ease-in-out infinite}
 .hbs.go{animation:none}
-.hbs.go::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 5px #9b5cff33,0 0 18px #9b5cff88;opacity:0;animation:aop 2s ease-in-out infinite}
+.hbs.go::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 5px #9b5cff33,0 0 18px #9b5cff88;opacity:0;animation:aop 2s ease-in-out 2}
 .btn.inv{overflow:visible;animation:none}
-.btn.inv::after{display:block;inset:0;border-radius:inherit;background:none;transform:none;pointer-events:none;box-shadow:0 10px 38px #9b5cffaa,0 0 0 4px #9b5cff2a;opacity:0;animation:aop 2.4s ease-in-out infinite}
+.btn.inv::after{display:block;inset:0;border-radius:inherit;background:none;transform:none;pointer-events:none;box-shadow:0 10px 38px #9b5cffaa,0 0 0 4px #9b5cff2a;opacity:0;animation:aop 2.4s ease-in-out 2}
 .bsb{position:relative;animation:none}
 .bsb::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 22px #ffb02eaa;opacity:0;animation:aoa 2.2s ease-in-out infinite alternate}
 .fx-aurora{background:none;animation:none}
@@ -725,7 +725,7 @@ html[data-dir=r] #app.in>*:not(.act){animation-name:eR!important}html[data-dir=l
 #app.in .stk>.card{animation:eDeal .4s var(--ez) backwards!important}
 /* стопка анкет (по мотивам Card Swap / Stack из React Bits): следующая анкета поднимается из-под текущей */
 #app .stk>.card.cin{animation:eRise .45s var(--ez) backwards!important}
-@keyframes eRise{from{opacity:.5;transform:translateY(-18px) scale(.92)}}
+@keyframes eRise{from{opacity:.6;transform:translateY(-9px) scale(.96)}}
 /* края следующих анкет выглядывают сверху, как колода; верхняя уходит — следующая выезжает вперёд */
 .stk{isolation:isolate}.stk.nx{margin-top:9px}.stk.nx2{margin-top:17px}
 .stk.nx::before{top:-9px;bottom:auto;height:40px;left:14px;right:14px;border-radius:22px 22px 0 0;border:1px solid var(--bd);border-bottom:0;background:var(--gl2)}
@@ -734,6 +734,13 @@ html[data-dir=r] #app.in>*:not(.act){animation-name:eR!important}html[data-dir=l
 @keyframes eDeal{from{opacity:0;transform:translateX(90%) rotate(6deg)}}
 #app.in .stk.nx::before{animation:eBack .36s var(--ez) .1s backwards}
 @keyframes eBack{from{opacity:0;transform:translateY(12px) scale(.82)}}
+/* Анимация карточки 11.12 (промо «Тест»): новая анкета — пружина k220 d22 (~350 мс видимого хода), содержимое каскадом через 40 мс, край колоды тянется за свайпом (--p) */
+@supports (animation-timing-function:linear(0,1)){#app .stk>.card.cin{animation-duration:.5s!important;animation-timing-function:linear(0,0.063,0.203,0.372,0.537,0.682,0.799,0.888,0.95,0.991,1.015,1.027,1.03,1.029,1.025,1.02,1.015,1.01,1.007,1.004,1)!important}}
+#app .stk>.card.cin .ov,#app .stk>.card.cin .in>*{animation:eUp .3s cubic-bezier(.22,1,.36,1) .06s backwards}
+#app .stk>.card.cin .in>:nth-child(1){animation-delay:.1s}#app .stk>.card.cin .in>:nth-child(2){animation-delay:.14s}#app .stk>.card.cin .in>:nth-child(3){animation-delay:.18s}#app .stk>.card.cin .in>:nth-child(n+4){animation-delay:.22s}
+@keyframes eUp{from{opacity:0;transform:translateY(8px)}}
+.stk.nx::before{transform:translateY(calc(12px - var(--p,0)*10px)) scale(calc(.94 + var(--p,0)*.05))}
+@media (prefers-reduced-motion:reduce){#app .stk>.card.cin,#app .stk>.card.cin .ov,#app .stk>.card.cin .in>*{animation:none!important}}
 /* Идеи из React Bits (MIT + Commons Clause © David Haz), переписаны под SquadFinder 29.11.2026 */
 /* «Это мэтч!»: ник собирается на табло (Split Flap Text) */
 .mic{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:var(--g);color:#10091a;display:grid;place-items:center}
@@ -1280,20 +1287,39 @@ addEventListener('resize',()=>{clearTimeout(fitCard.t);fitCard.t=setTimeout(()=>
 try{tgw&&tgw.onEvent&&tgw.onEvent('viewportChanged',()=>{if(S.view=='feed')fitCard()})}catch(e){}
 /* Свайпы: жест определяется сам (по горизонтали — свайп, по вертикали — обычная прокрутка), срабатывает и от скорости, а не только от расстояния */
 function sparks(el){if(!el)return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(_){}const r=el.getBoundingClientRect(),w=document.createElement('div');w.className='spw';w.style.left=r.left+r.width/2+'px';w.style.top=r.top+r.height/2+'px';w.innerHTML=[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<i style="--a:${a}deg"></i>`).join('');document.body.appendChild(w);setTimeout(()=>w.remove(),700)}
-function fly(like){if(fly.b||!Q[qi])return;if(like)sparks(document.querySelector('.three>.btn:not(.alt)'));const c=$('#cd');if(!c)return swipe(like);fly.b=1;
- c.style.transition='transform .3s cubic-bezier(.5,0,.9,.5),opacity .3s';c.style.transform=`translateX(${(like?1:-1)*Math.round(innerWidth*1.2)}px) rotate(${like?16:-16}deg)`;c.style.opacity='0';
- const k=$(like?'#sl':'#sn');k&&(k.style.opacity=1);hap(like?'medium':'light');
- setTimeout(()=>{fly.b=0;swipe(like)},280)}
-function drag(){const c=$('#cd');if(!c)return;const sl=$('#sl'),sn=$('#sn');let x0=0,y0=0,dx=0,mode=0,t0=0,on=0;
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){return false}};
+/* Анимация карточки 11.12 (по разборам Swipe-to-Bin, Cash App Action Cards, Five Cards from One Point; патч промо «Тест»). Бросок: скорость >900 px/с и сдвиг >40 px, иначе — назад (меньше случайных лайков).
+   spring: пружина как в Framer Motion (масса 1, k — жёсткость, d — затухание); новый запуск на том же элементе гасит прошлый — анимацию можно перехватить пальцем */
+function spring(el,x,to,o,step,done){cancelAnimationFrame(el._sp);let v=o.v||0,t0=performance.now();const k=o.k||260,d=o.d||26;
+ const f=now=>{const dt=Math.min(.032,(now-t0)/1000)/4;t0=now;for(let i=0;i<4;i++){v+=(-k*(x-to)-d*v)*dt;x+=v*dt}
+  if(Math.abs(v)<20&&Math.abs(x-to)<.5){el._sp=0;step(to);done&&done();return}step(x);el._sp=requestAnimationFrame(f)};
+ el._sp=requestAnimationFrame(f)}
+/* положение карточки: сдвиг, наклон не больше 8°, штамп «В сквад»/«Скип», край следующей анкеты (--p) подаётся вперёд */
+function pose(c,x){const W=c.offsetWidth||360,sl=$('#sl'),sn=$('#sn');c._x=x;
+ c.style.transform=x?`translateX(${x.toFixed(1)}px) rotate(${Math.max(-8,Math.min(8,x/24)).toFixed(2)}deg)`:'';
+ if(sl&&sn){(x>0?sl:sn).style.opacity=Math.min(Math.abs(x)/(W*.25),1);(x>0?sn:sl).style.opacity=0}
+ c.parentNode&&c.parentNode.style.setProperty('--p',Math.min(Math.abs(x)/(W*.5),1).toFixed(3))}
+/* уход: с ускорением (уходящее разгоняется), но со скоростью, с которой отпустили, — импульс пальца не теряется */
+function fly(like,v){if(fly.b||!Q[qi])return;if(like)sparks(document.querySelector('.three>.btn:not(.alt)'));const c=$('#cd');if(!c||RM())return swipe(like);fly.b=1;hap(like?'medium':'light');
+ cancelAnimationFrame(c._sp);c.getAnimations&&c.getAnimations().forEach(a=>a.cancel());c.style.transition='none';
+ const s=like?1:-1,D=(innerWidth+c.offsetWidth)/2+60;let x=c._x||0,t0=performance.now();v=Math.max(0,(v||0)*s);
+ const f=now=>{const dt=Math.min(.032,(now-t0)/1000);t0=now;v+=9000*dt;x+=s*v*dt;pose(c,x);c.style.opacity=Math.max(0,1-Math.abs(x)/D*.9);
+  if(Math.abs(x)>=D){fly.b=0;swipe(like);return}c._sp=requestAnimationFrame(f)};
+ c._sp=requestAnimationFrame(f)}
+function drag(){const c=$('#cd');if(!c)return;let x0=0,y0=0,bx=0,dx=0,mode=0,on=0,vx=0,lt=0,hs=[];
  const W=()=>c.offsetWidth||360;
- const st=(x,y)=>{if(fly.b)return;x0=x;y0=y;dx=0;mode=0;on=1;t0=Date.now()};
- const back=()=>{c.style.transition='transform .28s cubic-bezier(.2,.9,.3,1.2)';c.style.transform='';sl.style.opacity=0;sn.style.opacity=0};
+ /* схватил карточку, пока она пружинит назад, — продолжаем с того места, где она сейчас */
+ const st=(x,y)=>{if(fly.b)return;x0=x;y0=y;vx=0;lt=performance.now();hs=[[lt,x]];on=1;mode=0;bx=0;
+  if(c._sp){cancelAnimationFrame(c._sp);c._sp=0;bx=c._x||0;mode=1}else c.getAnimations&&c.getAnimations().forEach(a=>a.cancel());dx=bx};
+ const back=()=>{if(RM()){cancelAnimationFrame(c._sp);c._sp=0;return pose(c,0)}spring(c,c._x||0,0,{v:vx,k:260,d:26},x=>pose(c,x))};
  const mv=(x,y,e)=>{if(!on)return;const ax=x-x0,ay=y-y0;
   if(!mode){if(Math.abs(ax)<8&&Math.abs(ay)<8)return;mode=Math.abs(ax)>Math.abs(ay)*1.2?1:2;if(mode==1)c.style.transition='none'}
-  if(mode!=1)return;if(e&&e.cancelable)e.preventDefault();dx=ax;
-  c.style.transform=`translateX(${dx}px) rotate(${dx/24}deg)`;const k=Math.min(Math.abs(dx)/(W()*.25),1);(dx>0?sl:sn).style.opacity=k;(dx>0?sn:sl).style.opacity=0};
- const en=()=>{if(!on)return;on=0;if(mode!=1)return;const v=Math.abs(dx)/Math.max(1,Date.now()-t0);
-  if(Math.abs(dx)>W()*.22||(v>.45&&Math.abs(dx)>26)){fly.b=0;fly(dx>0?1:0)}else back()};
+  if(mode!=1)return;if(e&&e.cancelable)e.preventDefault();
+  lt=performance.now();hs.push([lt,x]);if(hs.length>20)hs.shift();
+  dx=bx+ax;pose(c,dx)};
+ /* скорость пальца — за последние 100 мс, а не по двум событиям: события касания приходят пачками, и короткий сдвиг давал ложный бросок */
+ const en=()=>{if(!on)return;on=0;if(mode!=1)return;const t1=performance.now(),h1=hs[hs.length-1],h0=hs.find(h=>h[0]>=h1[0]-100)||h1,ht=h1[0]-h0[0];vx=t1-lt>90||ht<30?0:(h1[1]-h0[1])/ht*1000;
+  if(Math.abs(dx)>W()*.22||(Math.abs(vx)>900&&Math.abs(dx)>40&&vx*dx>0))fly(dx>0?1:0,vx);else back()};
  c.addEventListener('touchstart',e=>{if(e.touches.length==1)st(e.touches[0].clientX,e.touches[0].clientY);else{on=0;if(mode==1)back()}},{passive:true});
  c.addEventListener('touchmove',e=>mv(e.touches[0].clientX,e.touches[0].clientY,e),{passive:false});
  c.addEventListener('touchend',en);
@@ -1784,7 +1810,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMatch
 /* Автообновление: Telegram держит копию приложения до 10 минут. При запуске сверяем номер версии с version.json
    (без кэша); если вышла новая — перезагружаемся по адресу с ?v=<версия>, и Telegram берёт свежий файл.
    Номер меняет tools/bump_build.py перед выкладкой. */
-var APP_BUILD='20261130125026';
+var APP_BUILD='20261211152448';
 (function(){try{var t0=Date.now();if(!window.fetch||!window.URL)return;
  fetch('version.json?_='+t0,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.b||j.b===APP_BUILD)return;
